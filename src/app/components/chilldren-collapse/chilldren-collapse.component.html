@@ -1,0 +1,16 @@
+<ul>
+  @for(folder of folderData(); track folder.id){
+  <li class="heading-container">
+    <h3 (click)="handleClick(folder)">
+      {{ folder.title }}
+    </h3>
+    <a [href]="folder.url" target="_blank">Link</a>
+  </li>
+  @if (folder.children && !isCollapsed(folder.id)) {
+    <div class="child-container">
+      <app-chilldren-collapse
+        [folderData]="folder.children"
+      ></app-chilldren-collapse>
+    </div>
+  } }
+</ul>
